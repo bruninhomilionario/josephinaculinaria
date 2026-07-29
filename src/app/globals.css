@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --color-olive-dark: #30371f;
+  --color-olive: #4a5130;
+  --color-forest: #17251c;
+  --color-ivory: #f4efe5;
+  --color-cream: #e8dfcf;
+  --color-gold: #b7a06a;
+  --color-terracotta: #8c503b;
+  --color-wine: #5a1f24;
+  --color-charcoal: #1b1b18;
+}
+
+@theme inline {
+  --color-olive-dark: var(--color-olive-dark);
+  --color-olive: var(--color-olive);
+  --color-forest: var(--color-forest);
+  --color-ivory: var(--color-ivory);
+  --color-cream: var(--color-cream);
+  --color-gold: var(--color-gold);
+  --color-terracotta: var(--color-terracotta);
+  --color-wine: var(--color-wine);
+  --color-charcoal: var(--color-charcoal);
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: var(--font-manrope), "Manrope", sans-serif;
+
+  --animate-reveal: reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-olive-dark);
+  color: var(--color-ivory);
+}
+
+/* Visible, elegant focus state for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.label-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
